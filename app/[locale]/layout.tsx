@@ -42,6 +42,7 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(baseUrl),
+    ...(isAcademy ? { other: { 'impact-site-verification': '53fa1d94-f77a-4340-a326-adc8ed787fa7' } } : {}),
     icons: isAcademy ? [{ url: academyBrand.icon, type: 'image/svg+xml' }]
       : resolveFaviconIcons((faviconSetting as { value?: string } | undefined)?.value),
     title: {
